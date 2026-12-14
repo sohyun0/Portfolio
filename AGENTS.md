@@ -11,6 +11,7 @@
 - 짧은 요청에도 [화면 구현 기준](docs/agent/implementation.md)과 [CSS](docs/conventions/css.md)를 적용한다. 확정 시안은 [Figwright 인계](docs/agent/tooling.md#figwright-인계-절차) 후 [구현 루프](docs/conventions/screen-implementation.md#확정-시안-구현-루프)를 따른다. 검토만 요청하면 코드를 바꾸지 않는다.
 - 화면 변경은 [검증 명령](README.md#검증) 중 `npm run verify:browser`까지 실행한다. [자동 검사 범위](tests/browser/pages.spec.ts)에 없는 경로·상태는 직접 열어 확인한다. 공통 부품이 바뀌면 다른 사용처도 확인한다.
 - 실제 캡처를 열어 시안과 비교한다. 브라우저 자동 검사, 시안 대조, 추정한 구간, 미검증 항목을 구분한다. 실패하면 같은 조건으로 수정과 재검증을 진행한다.
+- 화면을 구현·수정하는 주 에이전트는 [독립 리뷰와 재검증](docs/conventions/screen-implementation.md#독립-리뷰와-재검증)을 별도 하위 에이전트에 위임한다. `frontend_reviewer`를 사용할 수 없으면 같은 역할의 일반 하위 에이전트를 호출한다. 리뷰어는 재위임하지 않는다.
 
 ## 작업별 원본
 
