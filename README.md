@@ -1,5 +1,7 @@
 # 포트폴리오
 
+[에이전트 작업 흐름](docs/agent-workflow.md)에서 요청별로 읽는 파일, 리뷰를 멈추는 조건과 재검증 경로를 확인한다.
+
 `AI/Project/portfolio`에서 작업하는 Next.js 포트폴리오다. [AGENTS.md](AGENTS.md)에서 에이전트 지침을, [CONTEXT.md](CONTEXT.md)에서 현재 작업 단계를 확인할 수 있다.
 
 ## 실행
