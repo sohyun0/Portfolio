@@ -18,16 +18,20 @@ export function ProjectPageShell({ intro, sections }: ProjectPageShellProps) {
     number && label ? [{ href: `#${id}`, number, label }] : [],
   );
   return (
-    <>
-      <ProjectProgress contentId="project-page-content" />
-      <main id="project-page-content" tabIndex={-1}>
+    <ProjectProgress contentId="project-page-content">
+      <main id="project-page-content" className={styles.content} tabIndex={-1}>
         <Container as="div" className={styles.container}>
           {intro}
           <div className={styles.layout}>
             <ProjectNavigation items={items} />
             <div className={styles.sections}>
-              {sections.map(({ id, content }) => (
-                <section key={id} id={id} className={styles.section}>
+              {sections.map(({ id, number, content }) => (
+                <section
+                  key={id}
+                  id={id}
+                  tabIndex={number ? -1 : undefined}
+                  className={styles.section}
+                >
                   {content}
                 </section>
               ))}
@@ -35,6 +39,6 @@ export function ProjectPageShell({ intro, sections }: ProjectPageShellProps) {
           </div>
         </Container>
       </main>
-    </>
+    </ProjectProgress>
   );
 }

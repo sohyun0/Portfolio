@@ -1,5 +1,7 @@
 import Image from "next/image";
 
+import { Badge } from "@/shared/components/Badge";
+import { Icon } from "@/shared/components/Icon";
 import { Tag } from "@/shared/components/Tag";
 import { Footer } from "@/shared/layout/Footer";
 
@@ -14,7 +16,7 @@ import styles from "./style.module.css";
 import type { ComponentProps, ReactNode } from "react";
 
 interface CaseStudyPageProps {
-  slug: "classcloud" | "etland";
+  slug: "design-system" | "classcloud" | "etland";
   title: string;
   description: string;
   info: ComponentProps<typeof ProjectInformationSection>["items"];
@@ -46,14 +48,16 @@ export function CaseStudyPage({
         <ProjectTitle title={title} description={description} />
       </div>
       <div>
-        <ProjectInformationSection align="row" items={info} />
+        <ProjectInformationSection align="row" inset items={info} />
         <div className={styles.summary}>
           {summary.map((group) => (
             <div className={styles.summaryGroup} key={group.title}>
-              <h2 className="type-subheading-l">{group.title}</h2>
-              {group.items.map((item) => (
-                <ContributionList key={item.label} {...item} />
-              ))}
+              <h2 className="type-heading-xxs">{group.title}</h2>
+              <div className={styles.summaryItems}>
+                {group.items.map((item) => (
+                  <ContributionList key={item.label} {...item} />
+                ))}
+              </div>
             </div>
           ))}
         </div>
@@ -68,6 +72,7 @@ export function CaseStudyPage({
               <Image
                 src={`/assets/pages/${slug}/${id}.png`}
                 alt={alt}
+                loading={index === 0 ? "eager" : undefined}
                 width={1360}
                 height={500}
                 sizes="(max-width: 90rem) 100vw, 1360px"
@@ -114,16 +119,56 @@ export function CaseGallery({
   children,
   columns = 2,
   tone,
+  flow = false,
 }: {
   children: ReactNode;
   columns?: 1 | 2 | 3 | 4;
-  tone?: "before" | "after";
+  tone?: "before" | "after" | "neutral";
+  flow?: boolean;
 }) {
   return (
     <div
-      className={`${styles.gallery} ${styles[`columns${columns}`]} ${tone ? styles[tone] : ""}`}
+      className={`${styles.gallery} ${styles[`columns${columns}`]} ${tone ? styles[tone] : ""} ${flow ? styles.flow : ""}`}
     >
       {children}
+    </div>
+  );
+}
+
+export function CaseSplit({ children }: { children: ReactNode }) {
+  return <div className={styles.split}>{children}</div>;
+}
+
+export function CaseComparison({
+  before,
+  beforeTitle,
+  after,
+  afterTitle,
+}: {
+  before: ReactNode;
+  beforeTitle: string;
+  after: ReactNode;
+  afterTitle: string;
+}) {
+  return (
+    <div className={styles.comparison}>
+      <div className={styles.comparisonItem}>
+        <h3 className={`${styles.changeTitle} type-subheading-l`}>
+          <Badge variant="negative-tint">변경 전</Badge>
+          {beforeTitle}
+        </h3>
+        {before}
+      </div>
+      <span className={styles.direction} aria-hidden="true">
+        <Icon name="chevron-right" />
+      </span>
+      <div className={styles.comparisonItem}>
+        <h3 className={`${styles.changeTitle} type-subheading-l`}>
+          <Badge variant="positive-tint">변경 후</Badge>
+          {afterTitle}
+        </h3>
+        {after}
+      </div>
     </div>
   );
 }
@@ -135,6 +180,7 @@ interface CaseImageProps {
   height: number;
   title?: string;
   caption?: string;
+  captionBelow?: boolean;
 }
 
 export function CaseImage({
@@ -144,14 +190,24 @@ export function CaseImage({
   height,
   title,
   caption,
+  captionBelow = false,
 }: CaseImageProps) {
   return (
-    <figure className={styles.figure}>
-      {(title || caption) && (
+    <figure
+      className={
+        captionBelow
+          ? `${styles.figure} ${styles.figureWithNote}`
+          : styles.figure
+      }
+    >
+      {!captionBelow && (title || caption) && (
         <figcaption>
           {title && <strong className="type-subheading-s">{title}</strong>}
           {caption && <p className="type-body-m">{caption}</p>}
         </figcaption>
+      )}
+      {captionBelow && title && (
+        <strong className="type-subheading-s">{title}</strong>
       )}
       <Image
         src={src}
@@ -161,6 +217,9 @@ export function CaseImage({
         sizes="(max-width: 36rem) 100vw, (max-width: 64rem) 65vw, 1138px"
         className={styles.image}
       />
+      {captionBelow && caption && (
+        <figcaption className="type-body-s">{caption}</figcaption>
+      )}
     </figure>
   );
 }
@@ -168,15 +227,36 @@ export function CaseImage({
 export function CaseGroup({
   title,
   description,
+  change,
   children,
 }: {
   title: string;
   description?: string;
+  change?: "before" | "after";
   children?: ReactNode;
 }) {
   return (
-    <div className={styles.group}>
-      <h3 className="type-subheading-l">{title}</h3>
+    <div
+      className={
+        change ? `${styles.group} ${styles.changeGroup}` : styles.group
+      }
+    >
+      <h3
+        className={
+          change
+            ? `${styles.changeTitle} type-subheading-l`
+            : "type-subheading-l"
+        }
+      >
+        {change && (
+          <Badge
+            variant={change === "before" ? "negative-tint" : "positive-tint"}
+          >
+            {change === "before" ? "변경 전" : "변경 후"}
+          </Badge>
+        )}
+        {title}
+      </h3>
       {description && <p className="type-body-m">{description}</p>}
       {children}
     </div>

@@ -5,13 +5,17 @@ import type { ReactNode } from "react";
 type ProjectInformationSectionProps = {
   items: { label: string; value: ReactNode }[];
   align?: "columns" | "row";
+  inset?: boolean;
 };
 export function ProjectInformationSection({
   items,
   align = "columns",
+  inset = false,
 }: ProjectInformationSectionProps) {
   return (
-    <dl className={`${styles.section} ${styles[align]}`}>
+    <dl
+      className={`${styles.section} ${styles[align]} ${inset ? styles.inset : ""}`}
+    >
       {items.map((item) => (
         <ProjectInformation
           key={item.label}

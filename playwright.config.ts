@@ -8,6 +8,8 @@ export default defineConfig({
   timeout: 90_000,
   forbidOnly: !!process.env.CI,
   reporter: "list",
+  snapshotPathTemplate: "{testDir}/../../.visual-tests/{platform}/{arg}{ext}",
+  updateSnapshots: "none",
   use: {
     baseURL,
     browserName: "chromium",

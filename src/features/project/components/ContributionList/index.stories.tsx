@@ -17,3 +17,17 @@ export const Point: Story = { args: { variant: "point" } };
 export const PointBlock: Story = {
   args: { variant: "point-block", sublabel: "주요 화면", count: undefined },
 };
+export const Stacked: Story = {
+  args: { variant: "stacked", count: undefined },
+};
+export const Role: Story = {
+  args: { variant: "role", label: "개발자", count: undefined },
+};
+export const Example: Story = {
+  args: {
+    variant: "example",
+    label: "인사이트포럼 · 발표용 세션 준비 기간 1주",
+    count: undefined,
+  },
+};
+export const Metric: Story = { args: { variant: "metric" } };

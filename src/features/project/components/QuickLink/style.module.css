@@ -18,12 +18,24 @@
 .link[aria-current] .number {
   color: var(--color-primary-default);
 }
-.link:hover {
-  color: var(--color-text-primary);
-  background: var(--portfolio-primary-blue-200);
+@media (hover: hover) {
+  .link:hover {
+    color: var(--color-text-primary);
+    background: var(--portfolio-primary-blue-200);
+  }
+  .link:hover .number {
+    color: var(--color-primary-hover);
+  }
 }
-.link:hover .number {
-  color: var(--color-primary-hover);
+@media (prefers-reduced-motion: no-preference) {
+  .link {
+    transition:
+      background-color 160ms ease,
+      color 160ms ease;
+  }
+  .number {
+    transition: color 160ms ease;
+  }
 }
 .link:focus-visible {
   outline: 0.125rem solid var(--color-primary-focus);

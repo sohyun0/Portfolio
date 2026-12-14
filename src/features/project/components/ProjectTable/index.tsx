@@ -11,6 +11,7 @@ type ProjectTableProps = {
     line?: "top" | "bottom" | "none";
   }[];
   line?: boolean;
+  accentLabels?: boolean;
   size?: "sm" | "md";
 };
 export function ProjectTable({
@@ -18,14 +19,18 @@ export function ProjectTable({
   headers,
   rows,
   line = true,
+  accentLabels = false,
   size = "md",
 }: ProjectTableProps) {
   return (
     <div className={styles.wrap}>
       <table
-        className={`${styles.table} ${styles[size]} ${line ? styles.line : ""}`}
+        className={`${styles.table} ${styles[size]} ${line ? styles.line : ""} ${accentLabels ? styles.accentLabels : ""}`}
       >
         <caption className={styles.srOnly}>{caption}</caption>
+        <colgroup>
+          <col className={styles.labelColumn} />
+        </colgroup>
         {headers && (
           <thead>
             <tr>

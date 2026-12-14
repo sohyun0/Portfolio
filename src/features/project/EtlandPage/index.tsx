@@ -28,16 +28,19 @@ export function EtlandPage() {
               label: "병렬 개발에 필요한 화면을 템플릿으로 제작",
               description:
                 "반복이 많은 캐시백 메뉴 3종과 다른 메뉴의 대표 화면 10개를 개발 순서에 맞춰 전달",
+              variant: "stacked",
             },
             {
               label: "상품 비교·재고 확인·출력물에 필요한 구조 구현",
               description:
                 "상품 행의 혜택 비교, 재고 표의 상세 펼침, 고객용 상담서·견적서 A4 출력 구현",
+              variant: "stacked",
             },
             {
               label: "기획서 버전과 화면 ID, HTML를 정리하여 배포",
               description:
                 "기획·디자인·개발이 같은 목록에서 기획서 버전과 구현 파일, 수정 이력을 확인할 수 있도록 정리",
+              variant: "stacked",
             },
           ],
         },
@@ -48,20 +51,20 @@ export function EtlandPage() {
               label: "담당 화면",
               description: "Tablet(modal 제외)·Mobile·Admin 화면",
               count: "149개",
-              variant: "point",
+              variant: "metric",
             },
             {
               label: "업무 예시 화면 및 템플릿",
               description: "캐시백 · 상품 조회 · 판매상담 · 고객관리",
               count: "13개",
-              variant: "point",
+              variant: "metric",
             },
             {
               label: "공통 컴포넌트 구현 및 가이드 작성",
               description:
                 "버튼·입력·선택 요소, 탭·메뉴, 테이블, 캘린더, Chart 등",
               count: "26개",
-              variant: "point",
+              variant: "metric",
             },
           ],
         },
@@ -102,7 +105,7 @@ export function EtlandPage() {
                   "매장 직원은 고객이 찾는 상품의 재고와 적용 가능한 혜택을 확인하고, 여러 상품의 견적을 비교하며 상담합니다.\n고객 조회부터 상담 기록, 주문과 배송 확인까지 한 서비스에서 이어지도록 업무 화면을 구축했습니다."
                 }
               />
-              <CaseGallery columns={3} tone={"after"}>
+              <CaseGallery columns={3} flow>
                 <Step
                   title={"판매 전"}
                   description={"고객·상품·재고조회"}
@@ -217,7 +220,7 @@ export function EtlandPage() {
                 </DescriptionCard>
               </CaseGallery>
               <CaseGroup
-                title={"캐시백 기준 화면 3종이 대응한 화면 구조"}
+                title={"캐시백 템플릿 3종이 대응한 화면 구조"}
                 description={
                   "캐시백은 정책마다 다루는 값은 달라도 목록에서 검색하고, 등록하거나 상세 내용을 조회하는 순서가 가장 많이 반복됐습니다.\n시안이 확정된 캐시백을 골라 세 가지 구조를 먼저 만들었습니다."
                 }
@@ -294,7 +297,7 @@ export function EtlandPage() {
                 tag={"03 / WORKFLOW UI"}
                 title={"업무에 맞춘 화면과 인쇄 레이아웃"}
                 description={
-                  "판매 상담과 재고 조회에는 한 화면에서 많은 정보를 비교할 수 있는 구조가 필요했습니다.\n상품별 혜택, 지점별 재고, 고객에게 전달할 판매상담서·견적서는 실제 종이 규격과 날인 공간을 고려하여 구현했습니다."
+                  "판매 상담과 재고 조회에는 한 화면에서 많은 정보를 비교할 수 있는 구조가 필요했습니다.\n고객에게 전달할 판매상담서·견적서는 실제 종이 규격과 날인 공간을 고려하여 구현했습니다."
                 }
               />
               <CaseGroup
@@ -303,7 +306,7 @@ export function EtlandPage() {
                   "상담 중 상품의 단가·수량·최종혜택가를 함께 확인할 수 있도록 한 행에 배치했습니다.\n캐시백은 합계로 먼저 보여주고, 필요할 때 상세 항목을 펼쳐 상품별 혜택과 지급 불가 사유를 비교하도록 구성했습니다."
                 }
               >
-                <CaseGallery columns={2}>
+                <CaseGallery tone="neutral">
                   <CaseImage
                     src={"/assets/pages/etland/benefits-summary.png"}
                     width={549}
@@ -328,7 +331,7 @@ export function EtlandPage() {
                   "물류센터와 주변 지점의 재고는 합계로 먼저 확인하고, 상세 수량이 필요할 때 해당 행에서 펼칠 수 있도록 구성했습니다.\n합계와 상세가 같은 열에 놓여 재고 항목별 수량을 비교할 수 있습니다."
                 }
               >
-                <CaseGallery columns={2}>
+                <CaseGallery tone="neutral">
                   <CaseImage
                     src={"/assets/pages/etland/stock-summary.png"}
                     width={549}
@@ -351,7 +354,7 @@ export function EtlandPage() {
                   "개인 판매상담서와 기업 견적서를 A4 용지 규격에 맞춰 구성했습니다. 기업 견적서에는 실제 지점명판 크기인 90 × 55mm를 고려해 날인 공간을 확보했습니다.\n출력 시 여백·레이아웃·폰트·배경색이 의도한 대로 표시되는지 확인하고 인쇄용 스타일을 조정했습니다."
                 }
               >
-                <CaseGallery columns={3}>
+                <CaseGallery columns={3} tone="neutral">
                   <CaseImage
                     src={"/assets/pages/etland/print-consultation.png"}
                     width={361}
@@ -397,12 +400,16 @@ export function EtlandPage() {
                   "한 메뉴 안에서도 화면마다 반영된 기획서 버전이 다르고, 화면 ID와 HTML이 일대일로 대응하지 않아 이를 중점으로 연결했습니다.\n기획자는 요청한 변경 사항이 반영됐는지, 디자이너는 시안이 화면에 어떻게 구현됐는지 확인할 수 있도록 했습니다.\n개발자도 같은 목록에서 작업 기준이 된 기획서 버전과 HTML 파일을 찾을 수 있었습니다."
                 }
               >
-                <CaseImage
-                  src={"/assets/pages/etland/delivery-log.png"}
-                  width={1186}
-                  height={388}
-                  alt={"기획서 버전과 화면 ID, HTML 파일, 수정일을 연결한 목록"}
-                />
+                <CaseGallery columns={1} tone="neutral">
+                  <CaseImage
+                    src={"/assets/pages/etland/delivery-log.png"}
+                    width={1186}
+                    height={388}
+                    alt={
+                      "기획서 버전과 화면 ID, HTML 파일, 수정일을 연결한 목록"
+                    }
+                  />
+                </CaseGallery>
               </CaseGroup>
               <DescriptionCard
                 title={"화면별 파일 목록에서 확인하는 정보"}
