@@ -1,5 +1,7 @@
 # 포트폴리오 코딩 에이전트 지침
 
+[에이전트 작업 흐름](docs/agent-workflow.md)에서 해당 요청의 담당 문서를 찾는다. Figma 원본이 필요한 검토·재검토는 [Figwright 원본 확인과 재개](docs/conventions/screen-implementation.md#figwright-원본-확인과-재개)를 먼저 적용한다.
+
 ## 시작 순서
 
 1. 현재 요청과 [프로젝트 범위](CONTEXT.md), 실제 브랜치·작업본을 대조한다. 대상이 명확하면 바로 진행한다. 이전 실행 결과를 현재 검증으로 간주하지 않는다.
@@ -15,7 +17,7 @@
 
 ## 작업별 원본
 
-- 코드 변경 전 [시작 흐름](docs/setup-flow.md)과 기능 기록을 확인한다. 경로·파일은 [폴더 구조](docs/conventions/folder-structure.md)와 [네이밍](docs/conventions/naming.md), 토큰 동기화는 [디자인 토큰](docs/agent/design-tokens.md)을 참조한다.
+- 코드 변경 전 해당 기능 기록을 확인한다. [시작 흐름](docs/setup-flow.md)은 앱을 구성하거나 스택을 바꿀 때만 읽는다. 경로·파일은 [폴더 구조](docs/conventions/folder-structure.md)와 [네이밍](docs/conventions/naming.md), 토큰 동기화는 [디자인 토큰](docs/agent/design-tokens.md)을 참조한다.
 - 기존 스택과 잠금 파일을 유지한다. Next.js API는 설치 버전의 `node_modules/next/dist/docs/`에서 확인한다. Server Component를 기본으로 두고 이벤트·브라우저 API가 필요한 경계에만 `"use client"`를 붙인다.
 - API가 범위에 들어올 때만 [API와 데이터](docs/conventions/api-and-data.md)를 읽는다. 필요한 기능에서 서버 상태는 TanStack Query, 공유 UI 상태는 Zustand, 폼 검증은 React Hook Form과 Zod를 사용한다.
 

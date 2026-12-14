@@ -15,7 +15,7 @@
 
 ## Figwright 인계 절차
 
-1. `ping`으로 플러그인 연결을 확인한다. 열린 파일이 여러 개여도 `list_files`로 대상 파일을 대조한 뒤 지정된 프레임에서 시작한다. Figma 도구는 Figwright를 사용하며, 연결이 끊기면 플러그인 상태와 작업에 필요한 입력을 기록한다.
+1. `ping`으로 플러그인 연결을 확인한다. 열린 파일이 여러 개여도 `list_files`로 대상 파일을 대조한 뒤 지정된 프레임에서 시작한다. Figma 도구는 Figwright를 사용하며, 원본을 읽을 수 없으면 [Figwright 원본 확인과 재개](../conventions/screen-implementation.md#figwright-원본-확인과-재개)를 따른다.
 2. `get_design_context`에서 프레임 트리, 오토레이아웃, 치수, 글꼴, 색상과 상태를 읽는다. `component_map`, `token_map`, `icon_map`으로 코드와 대응시키고 구현할 루트마다 `get_motion_context`로 모션을 확인한다.
 3. 필요한 원본 이미지는 `save_image_fills`, 출력 형태가 필요한 시각 자료는 `save_screenshots` 등 용도에 맞는 기능으로 내보낸다. 파일 위치와 사용 범위는 [에셋 기준](implementation.md#공개-에셋)을 따른다.
 4. 레이아웃·토큰은 디자인 컨텍스트에서 확인한다. 원본 캡처와 실행 화면은 [확정 시안 구현 루프](../conventions/screen-implementation.md#확정-시안-구현-루프)에서 비교한다. 한쪽 프레임만 있으면 제공된 쪽을 먼저 확인한다.
