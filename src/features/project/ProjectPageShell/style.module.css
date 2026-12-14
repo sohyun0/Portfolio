@@ -35,11 +35,21 @@
   scroll-margin-top: 1.5rem;
   min-width: 0;
 }
-.topButton {
-  position: fixed;
-  inset-inline-end: 1.5rem;
-  inset-block-end: 1.5rem;
-  z-index: 20;
+.topAction {
+  display: flex;
+  justify-content: flex-end;
+  padding-block-end: 1.5rem;
+}
+@media (min-width: 106rem) {
+  .topButton {
+    position: fixed;
+    inset-inline-end: 2.5rem;
+    inset-block-end: 2.5rem;
+    z-index: 20;
+  }
+  .topButton .topAction {
+    padding: 0;
+  }
 }
 @media (max-width: 64rem) {
   .layout {
@@ -67,10 +77,6 @@
   }
   .section {
     gap: 1.5rem;
-  }
-  .topButton {
-    inset-inline-end: 1rem;
-    inset-block-end: 1rem;
   }
 }
 

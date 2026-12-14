@@ -37,6 +37,7 @@
 .content {
   min-width: 0;
   color: var(--color-text-secondary);
+  word-break: keep-all;
   overflow-wrap: anywhere;
 }
 @media (max-width: 36rem) {

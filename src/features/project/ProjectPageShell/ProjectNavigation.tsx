@@ -2,15 +2,24 @@
 
 import { useEffect, useState } from "react";
 
+import { Container } from "@/shared/components/Container";
 import { TopButton } from "@/shared/components/TopButton";
 
 import { QuickMenu } from "../components/QuickMenu";
 import { ScrollProgress } from "../components/ScrollProgress";
 import styles from "./style.module.css";
 
+import type { ReactNode } from "react";
+
 type Item = { href: string; number: string; label: string };
 
-export function ProjectProgress({ contentId }: { contentId: string }) {
+export function ProjectProgress({
+  contentId,
+  children,
+}: {
+  contentId: string;
+  children: ReactNode;
+}) {
   const [progress, setProgress] = useState(0);
   useEffect(() => {
     const content = document.getElementById(contentId);
@@ -45,25 +54,28 @@ export function ProjectProgress({ contentId }: { contentId: string }) {
       <div className={styles.progress}>
         <ScrollProgress value={progress} />
       </div>
+      {children}
       {progress > 8 && (
         <div className={styles.topButton}>
-          <TopButton
-            aria-label="TOP · 페이지 맨 위로"
-            onClick={() => {
-              document
-                .getElementById(contentId)
-                ?.focus({ preventScroll: true });
-              if (window.location.hash) {
-                const { pathname, search } = window.location;
-                window.history.replaceState(
-                  window.history.state,
-                  "",
-                  pathname + search,
-                );
-              }
-              window.scrollTo({ top: 0, behavior: "instant" });
-            }}
-          />
+          <Container as="div" className={styles.topAction}>
+            <TopButton
+              aria-label="TOP · 페이지 맨 위로"
+              onClick={() => {
+                document
+                  .getElementById(contentId)
+                  ?.focus({ preventScroll: true });
+                if (window.location.hash) {
+                  const { pathname, search } = window.location;
+                  window.history.replaceState(
+                    window.history.state,
+                    "",
+                    pathname + search,
+                  );
+                }
+                window.scrollTo({ top: 0, behavior: "instant" });
+              }}
+            />
+          </Container>
         </div>
       )}
     </>

@@ -106,10 +106,12 @@ export function ClassCloudPage() {
               />
               <ProjectTable
                 caption={"ClassCloud 이용 역할"}
+                accentLabels
                 rows={[
                   {
                     id: "수강생",
                     label: "수강생",
+                    line: "top",
                     cells: [
                       "온라인·오프라인·실시간 라이브 등 강의 방식에 따라 수강 화면을 구성하고, 평가·과제·토론 참여와 결과 확인을 지원",
                     ],

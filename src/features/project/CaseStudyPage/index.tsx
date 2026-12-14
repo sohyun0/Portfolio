@@ -52,7 +52,7 @@ export function CaseStudyPage({
         <div className={styles.summary}>
           {summary.map((group) => (
             <div className={styles.summaryGroup} key={group.title}>
-              <h2 className="type-subheading-l">{group.title}</h2>
+              <h2 className="type-heading-xxs">{group.title}</h2>
               <div className={styles.summaryItems}>
                 {group.items.map((item) => (
                   <ContributionList key={item.label} {...item} />

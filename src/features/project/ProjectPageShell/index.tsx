@@ -18,8 +18,7 @@ export function ProjectPageShell({ intro, sections }: ProjectPageShellProps) {
     number && label ? [{ href: `#${id}`, number, label }] : [],
   );
   return (
-    <>
-      <ProjectProgress contentId="project-page-content" />
+    <ProjectProgress contentId="project-page-content">
       <main id="project-page-content" className={styles.content} tabIndex={-1}>
         <Container as="div" className={styles.container}>
           {intro}
@@ -40,6 +39,6 @@ export function ProjectPageShell({ intro, sections }: ProjectPageShellProps) {
           </div>
         </Container>
       </main>
-    </>
+    </ProjectProgress>
   );
 }
