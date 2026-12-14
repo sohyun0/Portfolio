@@ -378,45 +378,46 @@ export function ClassCloudPage() {
                   "퍼블리싱 전에 주문·배송 화면의 신청 흐름을 확인하는 과정에서 같은 주문도 어떤 화면에서 신청을 시작하는지에 따라 처리 방향이 달라지는 점을 발견했습니다.\n목록에서는 상품별로 취소·환불·교환을 신청할 수 있었고, 상세에서는 주문 전체 취소만 가능했습니다.\n일부 상품만 취소하고도 전체 주문이 처리됐다고 생각하면, 남은 강의의 환불 기한을 놓칠 수 있다고 봤습니다."
                 }
               />
-              <CaseGroup
-                title={"같은 주문, 두 가지 취소 경로"}
-                description={"변경 전"}
-              >
+              <CaseGroup title={"같은 주문, 두 가지 취소 경로"} change="before">
                 <CaseGallery columns={2} tone={"before"}>
-                  <CaseGallery columns={1}>
+                  <div className={styles.orderPath}>
                     <CaseImage
                       src={"/assets/pages/classcloud/order-before-01.png"}
-                      width={621}
-                      height={340}
+                      width={1082}
+                      height={520}
+                      captionBelow
                       title={"주문·배송 목록에서 상품별로 신청"}
                       caption={"상품마다 있는 취소 신청 버튼"}
                       alt={"주문 목록의 상품별 취소 버튼"}
                     />
                     <CaseImage
                       src={"/assets/pages/classcloud/order-before-02.png"}
-                      width={621}
-                      height={340}
+                      width={1082}
+                      height={520}
+                      captionBelow
                       caption={"신청 범위 · 선택한 강의 1건"}
                       alt={"한 강의의 취소 신청 화면"}
                     />
-                  </CaseGallery>
-                  <CaseGallery columns={1}>
+                  </div>
+                  <div className={styles.orderPath}>
                     <CaseImage
                       src={"/assets/pages/classcloud/order-before-03.png"}
-                      width={621}
-                      height={340}
+                      width={1082}
+                      height={520}
+                      captionBelow
                       title={"주문·배송 상세에서 주문 전체 취소"}
                       caption={"상세 하단 결제 취소 버튼"}
                       alt={"주문 상세의 결제 취소 버튼"}
                     />
                     <CaseImage
                       src={"/assets/pages/classcloud/order-before-04.png"}
-                      width={621}
-                      height={340}
+                      width={1082}
+                      height={520}
+                      captionBelow
                       caption={"신청 범위 · 주문 전체"}
                       alt={"주문 전체의 취소 신청 화면"}
                     />
-                  </CaseGallery>
+                  </div>
                 </CaseGallery>
               </CaseGroup>
               <CaseGroup
@@ -459,29 +460,32 @@ export function ClassCloudPage() {
               </CaseGroup>
               <CaseGroup
                 title={"주문 상세에서 처리 유형 선택 후 상품 선택"}
-                description={"변경 후"}
+                change="after"
               >
                 <CaseGallery columns={3} tone={"after"}>
                   <CaseImage
                     src={"/assets/pages/classcloud/order-after-01.png"}
-                    width={433}
-                    height={340}
+                    width={705}
+                    height={520}
+                    captionBelow
                     title={"01·주문 배송 목록"}
                     caption={"주문 배송 목록 보기에서 주문 상세로 진입"}
                     alt={"주문 배송 목록의 주문 상세 링크"}
                   />
                   <CaseImage
                     src={"/assets/pages/classcloud/order-after-02.png"}
-                    width={433}
-                    height={340}
+                    width={705}
+                    height={520}
+                    captionBelow
                     title={"02·주문 배송 상세"}
                     caption={"같은 위치에서 취소·환불·교환 시작"}
                     alt={"주문 상세의 취소·환불·교환 동작"}
                   />
                   <CaseImage
                     src={"/assets/pages/classcloud/order-after-03.png"}
-                    width={433}
-                    height={340}
+                    width={705}
+                    height={520}
+                    captionBelow
                     title={"03·취소 신청 모달"}
                     caption={"신청할 상품 선택"}
                     alt={"신청할 상품을 선택하는 모달"}
@@ -507,13 +511,14 @@ export function ClassCloudPage() {
                 }
               />
               <CaseComparison
+                beforeTitle="강의실 메뉴에서 설문 참여"
+                afterTitle="강의실 하단에서 설문명 확인 후 참여"
                 before={
                   <CaseGallery columns={1} tone="before">
                     <CaseImage
                       src={"/assets/pages/classcloud/survey-before.png"}
-                      width={581}
-                      height={340}
-                      title={"강의실 메뉴에서 설문 참여"}
+                      width={1002}
+                      height={520}
                       caption={
                         "메뉴에 설문 안내가 함께 있고, 배너를 눌러야 어떤 설문인지 확인 가능"
                       }
@@ -525,9 +530,8 @@ export function ClassCloudPage() {
                   <CaseGallery columns={1} tone="after">
                     <CaseImage
                       src={"/assets/pages/classcloud/survey-after.png"}
-                      width={581}
-                      height={340}
-                      title={"강의실 하단에서 설문명 확인 후 참여"}
+                      width={1002}
+                      height={520}
                       caption={
                         "메뉴와 설문 안내를 구분하고, 하단 배너의 설문명을 보고 참여 여부를 판단"
                       }
@@ -555,42 +559,50 @@ export function ClassCloudPage() {
                 tag={"05 / RESULT"}
                 title={"역할별 화면 구현과 이용 흐름 개선"}
               />
-              <CaseGroup
-                title={"수강생·강사·기업 담당자 화면 구축"}
-                description={
-                  "수강생 화면은 모바일까지 대응하고, 강사의 채점과 기업의 수강 현황 조회 등 역할별로 필요한 동작을 구현했습니다."
-                }
-              />
-              <CaseGroup
-                title={"Type B 기반으로 ClassCloud 공통 UI 구축"}
-                description={
-                  "Type B의 스타일과 공통 컴포넌트를 가져와 ClassCloud 시안에 맞게 조정하고, 서비스에 필요한 UI와 동작을 추가했습니다."
-                }
-              />
-              <CaseGroup
-                title={"운영자가 조합하는 홈 화면"}
-                description={
-                  "홈 콘텐츠 7가지 유형을 구현하고, 기본형 3열·4열은 같은 강의 카드 구조를 재사용할 수 있도록 정리했습니다."
-                }
-              />
-              <CaseGroup title={"주문 신청·설문 참여 흐름 제안 및 구현"}>
-                <Caption title={"주문 신청"}>
-                  {
-                    "취소·환불·교환 신청을 주문 상세로 모으고, 모달에서 신청할 상품을 고르도록 구성했습니다."
+              <div className={styles.resultList}>
+                <CaseGroup
+                  title={"수강생·강사·기업 담당자 화면 구축"}
+                  description={
+                    "수강생 화면은 모바일까지 대응하고, 강사의 채점과 기업의 수강 현황 조회 등 역할별로 필요한 동작을 구현했습니다."
                   }
-                </Caption>
-                <Caption title={"설문 참여"}>
-                  {
-                    "설문 안내를 강의실 하단 배너로 모으고, 참여하기 전에 어떤 설문인지 알 수 있도록 설문명을 표시했습니다."
+                />
+                <CaseGroup
+                  title={"Type B 기반으로 ClassCloud 공통 UI 구축"}
+                  description={
+                    "Type B의 스타일과 공통 컴포넌트를 가져와 ClassCloud 시안에 맞게 조정하고, 서비스에 필요한 UI와 동작을 추가했습니다."
                   }
-                </Caption>
-              </CaseGroup>
-              <CaseGroup
-                title={"개발 전달과 검수"}
-                description={
-                  "화면 ID와 HTML 파일을 연결해 개발팀에 전달했습니다. 테스트 서버에서 데이터가 연결된 화면을 확인하고, 마크업과 반응형 배치를 수정했습니다."
-                }
-              />
+                />
+                <CaseGroup
+                  title={"운영자가 조합하는 홈 화면"}
+                  description={
+                    "홈 콘텐츠 7가지 유형을 구현하고, 기본형 3열·4열은 같은 강의 카드 구조를 재사용할 수 있도록 정리했습니다."
+                  }
+                />
+                <CaseGroup title={"주문 신청·설문 참여 흐름 제안 및 구현"}>
+                  <dl className={styles.resultDetails}>
+                    <div>
+                      <dt className="type-subheading-s">주문 신청</dt>
+                      <dd className="type-body-m">
+                        취소·환불·교환 신청을 주문 상세로 모으고, 모달에서
+                        신청할 상품을 고르도록 구성했습니다.
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="type-subheading-s">설문 참여</dt>
+                      <dd className="type-body-m">
+                        설문 안내를 강의실 하단 배너로 모으고, 참여하기 전에
+                        어떤 설문인지 알 수 있도록 설문명을 표시했습니다.
+                      </dd>
+                    </div>
+                  </dl>
+                </CaseGroup>
+                <CaseGroup
+                  title={"개발 전달과 검수"}
+                  description={
+                    "화면 ID와 HTML 파일을 연결해 개발팀에 전달했습니다. 테스트 서버에서 데이터가 연결된 화면을 확인하고, 마크업과 반응형 배치를 수정했습니다."
+                  }
+                />
+              </div>
             </>
           ),
         },

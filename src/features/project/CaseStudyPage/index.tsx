@@ -141,22 +141,32 @@ export function CaseSplit({ children }: { children: ReactNode }) {
 
 export function CaseComparison({
   before,
+  beforeTitle,
   after,
+  afterTitle,
 }: {
   before: ReactNode;
+  beforeTitle: string;
   after: ReactNode;
+  afterTitle: string;
 }) {
   return (
     <div className={styles.comparison}>
       <div className={styles.comparisonItem}>
-        <Badge variant="negative-tint">변경 전</Badge>
+        <h3 className={`${styles.changeTitle} type-subheading-l`}>
+          <Badge variant="negative-tint">변경 전</Badge>
+          {beforeTitle}
+        </h3>
         {before}
       </div>
       <span className={styles.direction} aria-hidden="true">
         <Icon name="chevron-right" />
       </span>
       <div className={styles.comparisonItem}>
-        <Badge variant="positive-tint">변경 후</Badge>
+        <h3 className={`${styles.changeTitle} type-subheading-l`}>
+          <Badge variant="positive-tint">변경 후</Badge>
+          {afterTitle}
+        </h3>
         {after}
       </div>
     </div>
@@ -170,6 +180,7 @@ interface CaseImageProps {
   height: number;
   title?: string;
   caption?: string;
+  captionBelow?: boolean;
 }
 
 export function CaseImage({
@@ -179,14 +190,24 @@ export function CaseImage({
   height,
   title,
   caption,
+  captionBelow = false,
 }: CaseImageProps) {
   return (
-    <figure className={styles.figure}>
-      {(title || caption) && (
+    <figure
+      className={
+        captionBelow
+          ? `${styles.figure} ${styles.figureWithNote}`
+          : styles.figure
+      }
+    >
+      {!captionBelow && (title || caption) && (
         <figcaption>
           {title && <strong className="type-subheading-s">{title}</strong>}
           {caption && <p className="type-body-m">{caption}</p>}
         </figcaption>
+      )}
+      {captionBelow && title && (
+        <strong className="type-subheading-s">{title}</strong>
       )}
       <Image
         src={src}
@@ -196,6 +217,9 @@ export function CaseImage({
         sizes="(max-width: 36rem) 100vw, (max-width: 64rem) 65vw, 1138px"
         className={styles.image}
       />
+      {captionBelow && caption && (
+        <figcaption className="type-body-s">{caption}</figcaption>
+      )}
     </figure>
   );
 }
@@ -203,15 +227,36 @@ export function CaseImage({
 export function CaseGroup({
   title,
   description,
+  change,
   children,
 }: {
   title: string;
   description?: string;
+  change?: "before" | "after";
   children?: ReactNode;
 }) {
   return (
-    <div className={styles.group}>
-      <h3 className="type-subheading-l">{title}</h3>
+    <div
+      className={
+        change ? `${styles.group} ${styles.changeGroup}` : styles.group
+      }
+    >
+      <h3
+        className={
+          change
+            ? `${styles.changeTitle} type-subheading-l`
+            : "type-subheading-l"
+        }
+      >
+        {change && (
+          <Badge
+            variant={change === "before" ? "negative-tint" : "positive-tint"}
+          >
+            {change === "before" ? "변경 전" : "변경 후"}
+          </Badge>
+        )}
+        {title}
+      </h3>
       {description && <p className="type-body-m">{description}</p>}
       {children}
     </div>

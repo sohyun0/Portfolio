@@ -69,10 +69,9 @@
 .after,
 .neutral {
   border-radius: 1.5rem;
-  padding: 1.5rem;
+  padding: 1rem;
 }
 .neutral {
-  padding: 1rem;
   background: var(--color-surface-neutral);
 }
 .neutral:has(> .figure > figcaption) {
@@ -174,9 +173,7 @@
     border-radius: 1rem;
     background: var(--color-surface-neutral);
   }
-  .summary,
-  .before,
-  .after {
+  .summary {
     padding: 1rem;
   }
 }
@@ -235,4 +232,26 @@
     border-inline-end: 0.125rem solid var(--color-primary-default);
     transform: translateY(-50%) rotate(45deg);
   }
+}
+
+.changeTitle {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+.changeGroup {
+  gap: 1.5rem;
+}
+.figureWithNote,
+.figureWithNote figcaption {
+  gap: 0.375rem;
+}
+.figureWithNote figcaption {
+  color: var(--color-text-secondary);
+}
+.comparison .direction {
+  width: 3rem;
+  display: grid;
+  place-items: center;
 }
