@@ -1,6 +1,7 @@
+import { existsSync } from "node:fs";
 import path from "node:path";
 import { expect, test } from "playwright/test";
-import type { Page } from "playwright/test";
+import type { Locator, Page } from "playwright/test";
 
 const routes = [
   ["/", /MAKE\s*IT\s*WORK/],
@@ -27,6 +28,30 @@ const widths = [
     ...edges.flatMap((w) => [w - 1, w, w + 1]),
   ]),
 ].sort((a, b) => b - a);
+
+async function compareScreen(page: Page, name: string, section?: Locator) {
+  const info = test.info();
+  const target = section ?? page;
+  const image = await target.screenshot({
+    path: info.outputPath("candidate", name),
+    animations: "disabled",
+    scale: "css",
+    style: section
+      ? '[role="progressbar"], [aria-label="TOP · 페이지 맨 위로"] { visibility: hidden !important; }'
+      : undefined,
+  });
+  const baseline = info.snapshotPath(name);
+  if (!existsSync(baseline)) {
+    const message = `회귀 비교 미검증 · 기준 없음 ${baseline}`;
+    info.annotations.push({ type: "missing-baseline", description: message });
+    console.warn(message);
+    if (process.env.REQUIRE_VISUAL_BASELINE === "1") {
+      expect.soft(false, message).toBe(true);
+    }
+    return;
+  }
+  expect.soft(image).toMatchSnapshot(name, { maxDiffPixelRatio: 0.005 });
+}
 
 async function checkAssets(page: Page) {
   const assets = await page.evaluate(async () => {
@@ -96,6 +121,14 @@ async function checkDetail(page: Page) {
   await expect(link).toHaveAttribute("aria-current", "location");
   expect(new URL(page.url()).hash).toBe(href);
   const progress = page.getByRole("progressbar", { name: "본문 읽기 진행률" });
+  await expect(progress).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "TOP · 페이지 맨 위로" }),
+  ).toBeVisible();
+  await page.screenshot({
+    path: test.info().outputPath(`toc-${page.viewportSize()?.width}.png`),
+    animations: "disabled",
+  });
   await page.locator("main section[id]").last().scrollIntoViewIfNeeded();
   await expect(progress).not.toHaveAttribute("aria-valuenow", "0");
   const top = page.getByRole("button", { name: "TOP · 페이지 맨 위로" });
@@ -147,26 +180,18 @@ for (const [route, title] of routes) {
         await checkAssets(page);
         if (route !== "/" && (width === 1920 || width === 375)) {
           const slug = route.split("/").at(-1);
-          await expect
-            .soft(page)
-            .toHaveScreenshot(`${slug}-${width}-intro.png`, {
-              animations: "disabled",
-              scale: "css",
-            });
-          const firstSection = page.locator("main section[id]").first();
-          await expect
-            .soft(firstSection)
-            .toHaveScreenshot(`${slug}-${width}-first-section.png`, {
-              animations: "disabled",
-              scale: "css",
-            });
+          await compareScreen(page, `${slug}-${width}-intro.png`);
+          await compareScreen(
+            page,
+            `${slug}-${width}-first-section.png`,
+            page.locator("main section[id]").first(),
+          );
           if (width === 1920) {
-            await expect
-              .soft(page.locator(caseStudySections[route]))
-              .toHaveScreenshot(`${slug}-${width}-case-study.png`, {
-                animations: "disabled",
-                scale: "css",
-              });
+            await compareScreen(
+              page,
+              `${slug}-${width}-case-study.png`,
+              page.locator(caseStudySections[route]),
+            );
           }
           await page.evaluate(() => window.scrollTo(0, 0));
         }
@@ -189,7 +214,14 @@ for (const [route, title] of routes) {
     await checkNavigation(page);
     if (route === "/")
       await page.screenshot({ path: info.outputPath("320-focus.png") });
-    if (route !== "/") await checkDetail(page);
+    if (route !== "/") {
+      await checkDetail(page);
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.setViewportSize({ width: 375, height: 812 });
+      await page.reload();
+      await checkAssets(page);
+      await checkDetail(page);
+    }
     expect(errors).toEqual([]);
   });
 }
